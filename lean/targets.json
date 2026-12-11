@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182803-6C7B-MarkovGeneratorForTheDoubleMinusBdiClass",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a continuous-time Markov generator on a finite nonempty state space in the symmetry class $\\mathrm{BDI}_{--}$ of Sá, Ribeiro, Prosen and Bernard? Construct such a generator with its symmetry matrices, or prove that no such generator exists in any finite dimension.",
+          "title": "Can a Markov generator realize the double minus BDI class?",
+          "value": "A resolution would determine whether the double minus BDI class occurs in finite classical continuous-time Markov dynamics."
+        },
+        "zh": {
+          "statement": "是否存在一个有限非空状态空间上的连续时间马尔可夫生成元，属于 Sá、Ribeiro、Prosen 和 Bernard 定义的 $\\mathrm{BDI}_{--}$ 对称类？请构造这样的生成元及其对称矩阵，或证明任何有限维数下都不存在这样的生成元。",
+          "title": "双负号 BDI 类的马尔可夫生成元是否存在？",
+          "value": "解决此题可以确定有限状态的经典连续时间马尔可夫动力学中能否出现双负号 BDI 类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lucas Sá",
+          "Pedro Ribeiro",
+          "Tomaž Prosen",
+          "Denis Bernard"
+        ],
+        "locator": "Section Six, Conclusions and outlook, printed page twenty-two, first paragraph. See the fourth subsection of Section Four and the corresponding row of Table One.",
+        "path": "README.md",
+        "prior_credit": "Sá, Ribeiro, Prosen and Bernard set out the symmetry classification, identified this class among the four unresolved cases, and asked for a construction or an impossibility proof.",
+        "revision": "146d44502175967bbb571905a7a4630d63dd57da",
+        "sha256": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7"
+      },
+      "state": "preparing",
+      "target_digest": "c2a997ab2e881aeae902454da0bcf00907e8faa2d3244ac9df9c18300fa85851"
+    }
+  }
 }
