@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension has no preset upper bound. Its positive lower bound expresses the nonempty state space stated in the question.",
+      "clause": "existence",
+      "conclusion": "A witness proves realizability. A disproof of the proposition excludes such witnesses in every positive finite dimension.",
+      "definitions": "The double minus BDI name refers to the row of Table One with negative, positive and negative symmetry signs in the order used there.",
+      "dependencies": "Section Six states the construction or impossibility question. Section Four, subsection Four and Table One identify the class picked out here.",
+      "hypotheses": "The conjunction after the binders requires a positive dimension, generator conditions, symmetry irreducibility and all defining matrix identities together.",
+      "nonvacuity": "Matching only the label or finding a stationary block cannot furnish the five existential witnesses and satisfy their joint requirements.",
+      "quantifiers": "The outer existential quantifier binds a single finite dimension together with the generator and all three symmetry matrices.",
+      "scope_and_credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard pose this classwise question in the preprint. The formalization selects its double minus BDI case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A dimension of zero is excluded by the explicit inequality. A dimension of one remains subject to the negative square sign.",
+      "clause": "dimension-and-field",
+      "conclusion": "A witness consists of matrices in the probability basis on a finite nonempty state space, in the column convention of the source.",
+      "definitions": "Fin n is the finite index type for both rows and columns. The generator and the implementing matrices use real entries.",
+      "dependencies": "Section One, Equations One through Four use a normalized probability vector and a real square generator. Section Two requires real symmetry matrices.",
+      "hypotheses": "The target binds real square matrices of one common size and explicitly requires zero to be strictly less than the chosen dimension.",
+      "nonvacuity": "The positive dimension prevents an empty index set from satisfying all entrywise conditions vacuously and makes the trace denominator nonzero.",
+      "quantifiers": "The question permits a witness in any positive natural dimension. Once that dimension is chosen, every matrix index ranges over its finite state set.",
+      "scope_and_credit": "The finite nonempty setting comes from the original stochastic model of Sá, Ribeiro, Prosen and Bernard. The numerical examples supply no bound on witness size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero transition rates are allowed. At dimension one the off-diagonal requirement has no distinct pair, so the other conjuncts still apply.",
+      "clause": "off-diagonal-rates",
+      "conclusion": "Every off-diagonal entry is nonnegative, as required in Equation Three of the original paper.",
+      "definitions": "The value L i j is the real entry with destination row i and source column j in the probability basis.",
+      "dependencies": "The real matrix domain and the probability basis come from Section One, Equations One and Two. The column-sum condition handles the diagonal.",
+      "hypotheses": "The premise i differs from j restricts the inequality to transition rates between distinct states.",
+      "nonvacuity": "In dimensions admitting distinct states the condition checks each ordered rate and can fail on any single negative off-diagonal entry.",
+      "quantifiers": "The off-diagonal inequality applies to every ordered pair of distinct state indices in the chosen dimension.",
+      "scope_and_credit": "This clause implements Equation Three of Sá, Ribeiro, Prosen and Bernard and keeps the full allowance for vanishing rates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a one-state generator this equality forces the single entry to vanish. In larger sizes the diagonal is the negative sum of the remaining column entries.",
+      "clause": "zero-column-sums",
+      "conclusion": "All column sums vanish, giving conservation of total probability for the column-vector evolution in Equation One.",
+      "definitions": "Finset.univ is the finite set of all row indices of the witness matrix. The summand fixes the second index as the column.",
+      "dependencies": "Section One, Equations One and Four fix the evolution and column convention. The immediately preceding rate clause fixes the off-diagonal sign.",
+      "hypotheses": "This equality applies to every column and includes the diagonal entry in its sum.",
+      "nonvacuity": "The equality is a constraint on each column even when some off-diagonal rates vanish or all rates in that column are zero.",
+      "quantifiers": "For every column index the summation covers each row index exactly once.",
+      "scope_and_credit": "This is Equation Four of the original paper, in the same basis as the real-entry and off-diagonal constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is always a commuting unitary. Scalar unitaries of any phase are allowed and block decompositions with a nonscalar commuting unitary are excluded.",
+      "clause": "unitary-irreducibility",
+      "conclusion": "Every commuting unitary equals a complex scalar multiple of the identity. Its scalar has unit modulus as a consequence of unitarity and positive dimension.",
+      "definitions": "The embedding maps every real entry into the complex field. A trivial unitary symmetry acts by a scalar on the entire complex state space.",
+      "dependencies": "The target defines LComplex with Complex.ofReal on entries. Unitarity provides an inverse, so the conjugation and commutation equations are equivalent.",
+      "hypotheses": "Both unitary-group membership and commutation are premises of the implication. Section Two, Equation Five writes commutation in conjugation form.",
+      "nonvacuity": "The identity satisfies the premises. A nonscalar commuting unitary would falsify the condition even if the generator satisfied the rate and conservation conditions.",
+      "quantifiers": "Every complex square matrix of the chosen size is tested subject to being unitary and commuting with the complexified generator. The scalar may depend on that matrix.",
+      "scope_and_credit": "The irreducible blocks of the symmetry classification are defined in Section Two and clarified again on printed page nine of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula also applies when the trace is zero. It subtracts a scalar identity and therefore leaves every off-diagonal entry unchanged.",
+      "clause": "trace-shift",
+      "conclusion": "The resulting matrix is the traceless shifted generator in Equation Six on which the three discrete symmetries act.",
+      "definitions": "The trace is the sum of the diagonal entries, and the trace of the identity is the chosen dimension. The subtraction uses the real scalar multiple of the identity.",
+      "dependencies": "Equation Six uses the trace of the identity in the denominator. Scalar identity translation preserves the unitary commutation test from Equation Five.",
+      "hypotheses": "The positive dimension makes the denominator nonzero, and the scalar field is the same real field as the generator entries.",
+      "nonvacuity": "The definition ties the shifted matrix to the candidate generator uniquely, so the symmetry conditions constrain the proposed generator.",
+      "quantifiers": "For each proposed generator and dimension the shifted matrix is determined by a local definition.",
+      "scope_and_credit": "The trace shift belongs to Section Two of the original classification. The generator conditions from Section One apply to the unshifted matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identities apply in every allowed dimension and are algebraically equivalent to the inverse form even when the shifted generator is singular.",
+      "clause": "three-symmetry-actions",
+      "conclusion": "Right multiplication of the three conjugation equations by their implementing matrices gives the Lean identities with signs negative, positive and negative respectively.",
+      "definitions": "IsUnit asserts invertibility in the real square matrix algebra. The transpose applies to the shifted matrix in the two R equations.",
+      "dependencies": "The equivalence is reversible by right multiplication by the inverse supplied by IsUnit. Equations Seven through Nine specify the same three actions.",
+      "hypotheses": "The witness matrices have the same real square type as the generator and each is invertible. The matrix A is the trace shift fixed immediately before these conditions.",
+      "nonvacuity": "Invertibility excludes zero implementing matrices, which would make the corresponding multiplication identities hold for every shifted generator.",
+      "quantifiers": "The three real implementing matrices are existential witnesses for the same generator and must obey their equations simultaneously.",
+      "scope_and_credit": "These are the three discrete actions defined in Section Two by Sá, Ribeiro, Prosen and Bernard. The signs of the symmetry squares are checked separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The negative square over the reals is impossible in dimension one. Its determinant also excludes every odd dimension, while the target imposes the identity itself.",
+      "clause": "class-signs",
+      "conclusion": "The three square signs in the order plus, minus and S are negative, positive and negative, as specified by the double minus BDI row of Table One.",
+      "definitions": "The plus matrix is skew-symmetric, the minus matrix is symmetric, and the square of the third matrix equals the negative identity.",
+      "dependencies": "Equations Ten through Twelve define the signs. Right multiplication by each transpose yields the two symmetric or skew-symmetric equalities, and the square is a matrix product.",
+      "hypotheses": "The invertibility of the two R matrices implies the invertibility of their transposes, which permits the equivalent multiplication form.",
+      "nonvacuity": "Testing only whether an operator implements its conjugation would leave the class signs undetermined. The negative identity is distinct from the positive identity in every allowed dimension.",
+      "quantifiers": "All three sign equations apply to the same real witness matrices appearing in the conjugation identities.",
+      "scope_and_credit": "The class row in Table One on printed page seven determines these signs. The two signs in the class label encode the S sign and the product of the two R signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This correspondence works for all witness sizes and also covers singular generators, since only the symmetry matrices are inverted.",
+      "clause": "compatibility-and-derived-symmetry",
+      "conclusion": "Right multiplication by each transpose gives the final two Lean conjuncts, which recover the two inverse-transpose products by reversing that multiplication.",
+      "definitions": "The inverse transpose is the inverse of the transposed witness matrix. The positive compatibility sign makes the two compositions equal.",
+      "dependencies": "Equation Thirteen gives the compatibility condition and the following prose defines S as the first composition. Equation Fourteen and Table Two confirm the positive sign.",
+      "hypotheses": "The two transpose matrices are invertible because the corresponding real symmetry matrices are invertible.",
+      "nonvacuity": "The identities enforce that the proposed S arises from the same pair of transpose symmetries, with the positive compatibility sign.",
+      "quantifiers": "Both identities apply to the same chosen real matrices, with S fixed by either of the two indicated products.",
+      "scope_and_credit": "The derived-operation normalization is the one in Section Two and the double minus BDI row of Table Two in the original paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9ffb05df3bf7eace5cb7204dfef3460fc6dcb930bcc2e64d9460e8e7f8cc1a1",
+  "repository": "lean4human/L4H-20261211-182803-6C7B-MarkovGeneratorForTheDoubleMinusBdiClass",
+  "reviewer_operation": "site-review-yM-1RdKA0MZ0Lau06oZDY3N4KFbHM1xa0KaY8p1NR_Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source question is the construction or impossibility question in Section Six for the double minus BDI row identified by Section Four, subsection Four and Table One. The clauses account for the positive dimension, real generator, every off-diagonal rate and column sum, unitary irreducibility, trace shift, three invertible symmetry operations, the three signs, and the derived operation with the positive compatibility sign. The existential proposition has the constructive direction and its negation addresses all positive finite dimensions. The source numerical experiments and the separate steady-state-block conjecture are outside these defining clauses.",
+  "source_digest": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7",
+  "target_id": "proposition"
+}
