@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a continuous-time Markov generator on a finite nonempty state space in the symmetry class $\\mathrm{BDI}_{--}$ of Sá, Ribeiro, Prosen and Bernard? Construct such a generator with its symmetry matrices, or prove that no such generator exists in any finite dimension.",
+      "id": "existence",
+      "lean_fragment": "∃ (n : ℕ) (L Rplus Rminus S : Matrix (Fin n) (Fin n) ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension $N\\ge 1$ is arbitrary. In the probability basis the real matrix $L\\in\\mathbb R^{N\\times N}$ is required to satisfy",
+      "id": "dimension-and-field",
+      "lean_fragment": "(0 < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nL_{ij}\\ge 0 \\quad(i\\ne j),\\qquad \\sum_{i=1}^N L_{ij}=0 \\quad(1\\le j\\le N).\n$$",
+      "id": "off-diagonal-rates",
+      "lean_fragment": "(∀ i j, i ≠ j → 0 ≤ L i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nL_{ij}\\ge 0 \\quad(i\\ne j),\\qquad \\sum_{i=1}^N L_{ij}=0 \\quad(1\\le j\\le N).\n$$",
+      "id": "zero-column-sums",
+      "lean_fragment": "(∀ j, Finset.univ.sum (fun i => L i j) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require irreducibility in the symmetry classification sense. Write $L_{\\mathbb C}$ for the complexification of $L$. Every unitary $U\\in\\mathbb C^{N\\times N}$ satisfying $UL_{\\mathbb C}=L_{\\mathbb C}U$ must be a scalar multiple of $I_N$.",
+      "id": "unitary-irreducibility",
+      "lean_fragment": "(∀ U : Matrix (Fin n) (Fin n) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n      U * LComplex = LComplex * U →\n      ∃ z : ℂ, U = z • (1 : Matrix (Fin n) (Fin n) ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A=L-\\frac{\\operatorname{tr} L}{N}I_N$. The class requires invertible real matrices $S,R_+,R_-\\in\\mathbb R^{N\\times N}$ satisfying",
+      "id": "trace-shift",
+      "lean_fragment": "let A := L - (Matrix.trace L / (n : ℝ)) • (1 : Matrix (Fin n) (Fin n) ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A=L-\\frac{\\operatorname{tr} L}{N}I_N$. The class requires invertible real matrices $S,R_+,R_-\\in\\mathbb R^{N\\times N}$ satisfying\n\n$$\nSAS^{-1}=-A,\\qquad R_+ A^{\\mathsf T} R_+^{-1}=A,\\qquad R_- A^{\\mathsf T} R_-^{-1}=-A.\n$$",
+      "id": "three-symmetry-actions",
+      "lean_fragment": "IsUnit Rplus ∧ IsUnit Rminus ∧ IsUnit S ∧\n    S * A = (-A) * S ∧\n    Rplus * A.transpose = A * Rplus ∧\n    Rminus * A.transpose = (-A) * Rminus",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three signs and the compatibility condition for $\\mathrm{BDI}_{--}$ are given by\n\n$$\nR_+R_+^{-\\mathsf T}=-I_N,\\qquad R_-R_-^{-\\mathsf T}=I_N,\\qquad S^2=-I_N.\n$$",
+      "id": "class-signs",
+      "lean_fragment": "Rplus.transpose = -Rplus ∧\n    Rminus.transpose = Rminus ∧\n    S * S = -(1 : Matrix (Fin n) (Fin n) ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS=R_+R_-^{-\\mathsf T}=R_-R_+^{-\\mathsf T},\\qquad X^{-\\mathsf T}=(X^{\\mathsf T})^{-1}.\n$$\n\nHere $X$ denotes any invertible matrix.",
+      "id": "compatibility-and-derived-symmetry",
+      "lean_fragment": "S * Rminus.transpose = Rplus ∧\n    S * Rplus.transpose = Rminus",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-146d44502175967bbb571905a7a4630d63dd57da",
+  "reading": {
+    "en": {
+      "contribution": "The formalization asks for one positive finite dimension, one real Markov generator and three real invertible symmetry matrices. It expresses irreducibility through commuting unitary matrices and records the class signs and the relation between the three symmetries.",
+      "credit": "Lucas Sá, Pedro Ribeiro, Tomaž Prosen and Denis Bernard developed the classification and asked for constructions or impossibility proofs for the four remaining classes. The question here is their double minus BDI case in the second arXiv version.",
+      "motivation": "The classification allows a double minus BDI symmetry pattern for real matrices. A realization must also satisfy the constraints of a finite continuous-time Markov generator. The original authors left the existence of a representative of this class open.",
+      "statement": "Does there exist a continuous-time Markov generator on a finite nonempty state space in the symmetry class $\\mathrm{BDI}_{--}$ of Sá, Ribeiro, Prosen and Bernard? Construct such a generator with its symmetry matrices, or prove that no such generator exists in any finite dimension.",
+      "title": "Can a Markov generator realize the double minus BDI class?"
+    },
+    "zh": {
+      "contribution": "形式化要求给出一个正有限维数、一个实马尔可夫生成元和三个实现离散对称性的实可逆矩阵。它通过与生成元交换的酉矩阵表达不可约性，并写明该类的符号及三个对称算子之间的相容关系。",
+      "credit": "Lucas Sá、Pedro Ribeiro、Tomaž Prosen 和 Denis Bernard 建立了该对称性分类，并要求对四个余下的类逐类构造实例或证明不存在。本题取其 arXiv 第二版中的双负号 BDI 情形。",
+      "motivation": "实矩阵的对称性分类允许双负号 BDI 类。要实现这一类，矩阵还须满足有限状态连续时间马尔可夫生成元的约束。原论文把该类是否存在实例留作开放问题。",
+      "statement": "是否存在一个有限非空状态空间上的连续时间马尔可夫生成元，属于 Sá、Ribeiro、Prosen 和 Bernard 定义的 $\\mathrm{BDI}_{--}$ 对称类？请构造这样的生成元及其对称矩阵，或证明任何有限维数下都不存在这样的生成元。",
+      "title": "双负号 BDI 类的马尔可夫生成元是否存在？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182803-6C7B-MarkovGeneratorForTheDoubleMinusBdiClass",
+  "review_scope": {
+    "boundary_cases": "The nonempty state condition excludes zero dimension and ensures the trace denominator is nonzero. Zero off-diagonal rates are admitted. The negative square relation excludes odd dimensions as a consequence of the defining signs.",
+    "correspondence": {
+      "conclusion": "One such tuple in any positive finite dimension witnesses the registered proposition. Proving its negation rules out the class in every positive finite dimension.",
+      "correspondence": "The matrix types and the finite sums express the generator conditions. The trace shift and the commutant are literal definitions. Each inverse identity is encoded by equivalent multiplication with an invertible implementing matrix or its transpose.",
+      "definitions": "The generator uses the real probability-basis column convention. The three real symmetry implementations act on the traceless shift. Unitary commutation and the transpose and square signs have the meanings stated in Section Two and the class tables.",
+      "hypotheses": "The chosen dimension is positive. Each off-diagonal rate is nonnegative and every column sums to zero. Every commuting unitary on the complexification acts by a scalar. The three implementing matrices are real, invertible and satisfy the defining class identities.",
+      "reviewer": "site-review-yM-1RdKA0MZ0Lau06oZDY3N4KFbHM1xa0KaY8p1NR_Y",
+      "scope": "This is the independently answerable double minus BDI case of the classwise question. The original paper gives the class and an inconclusive search. A construction or an all-dimensions obstruction for this class would settle the corresponding case.",
+      "source_statement": "The first paragraph of Section Six, continuing on printed page twenty-two, asks for instances or no-go theorems for the four unresolved classes. Subsection Four of Section Four and Table One identify the double minus BDI class among them."
+    },
+    "dependencies": "Section One supplies Equations Two through Four. Section Two supplies Equations Five through Fourteen and the definition of the derived symmetry. Tables One and Two identify the path through the sign choices. The Lean target imports Mathlib and defines the proposition directly.",
+    "domains": "The dimension ranges over the positive natural numbers. The generator and the three implementing matrices are real square matrices indexed by the same finite state set. Complex square matrices are used for the commuting-unitary test.",
+    "nonvacuity": "The existential witnesses must jointly satisfy the generator and class constraints. The commutation test admits the identity and tests every other commuting unitary as well. Invertibility rules out zero witnesses for the symmetry equations.",
+    "preparer": "site-publication-146d44502175967bbb571905a7a4630d63dd57da",
+    "reviewer": "site-review-yM-1RdKA0MZ0Lau06oZDY3N4KFbHM1xa0KaY8p1NR_Y",
+    "source_sha256": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7",
+    "target_digest": "c2a997ab2e881aeae902454da0bcf00907e8faa2d3244ac9df9c18300fa85851"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lucas Sá",
+      "Pedro Ribeiro",
+      "Tomaž Prosen",
+      "Denis Bernard"
+    ],
+    "locator": "Section Six, Conclusions and outlook, printed page twenty-two, first paragraph. See the fourth subsection of Section Four and the corresponding row of Table One.",
+    "path": "README.md",
+    "prior_credit": "Sá, Ribeiro, Prosen and Bernard set out the symmetry classification, identified this class among the four unresolved cases, and asked for a construction or an impossibility proof.",
+    "revision": "146d44502175967bbb571905a7a4630d63dd57da",
+    "sha256": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7"
+  },
+  "source_digest": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7",
+  "sources": {
+    "README.md": {
+      "sha256": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (L Rplus Rminus S : Matrix (Fin n) (Fin n) ℝ),\n    let A := L - (Matrix.trace L / (n : ℝ)) • (1 : Matrix (Fin n) (Fin n) ℝ)\n    let LComplex := L.map Complex.ofReal\n    (0 < n) ∧\n    (∀ i j, i ≠ j → 0 ≤ L i j) ∧\n    (∀ j, Finset.univ.sum (fun i => L i j) = 0) ∧\n    (∀ U : Matrix (Fin n) (Fin n) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin n) ℂ →\n      U * LComplex = LComplex * U →\n      ∃ z : ℂ, U = z • (1 : Matrix (Fin n) (Fin n) ℂ)) ∧\n    IsUnit Rplus ∧ IsUnit Rminus ∧ IsUnit S ∧\n    S * A = (-A) * S ∧\n    Rplus * A.transpose = A * Rplus ∧\n    Rminus * A.transpose = (-A) * Rminus ∧\n    Rplus.transpose = -Rplus ∧\n    Rminus.transpose = Rminus ∧\n    S * S = -(1 : Matrix (Fin n) (Fin n) ℝ) ∧\n    S * Rminus.transpose = Rplus ∧\n    S * Rplus.transpose = Rminus\n",
+    "state": "preparing",
+    "target_digest": "c2a997ab2e881aeae902454da0bcf00907e8faa2d3244ac9df9c18300fa85851"
+  },
+  "target_id": "proposition"
+}

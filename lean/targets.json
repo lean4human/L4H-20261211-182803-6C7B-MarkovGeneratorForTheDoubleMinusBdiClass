@@ -24,6 +24,30 @@
           "value": "解决此题可以确定有限状态的经典连续时间马尔可夫动力学中能否出现双负号 BDI 类。"
         }
       },
+      "review": {
+        "boundary_cases": "The nonempty state condition excludes zero dimension and ensures the trace denominator is nonzero. Zero off-diagonal rates are admitted. The negative square relation excludes odd dimensions as a consequence of the defining signs.",
+        "correspondence": {
+          "conclusion": "One such tuple in any positive finite dimension witnesses the registered proposition. Proving its negation rules out the class in every positive finite dimension.",
+          "correspondence": "The matrix types and the finite sums express the generator conditions. The trace shift and the commutant are literal definitions. Each inverse identity is encoded by equivalent multiplication with an invertible implementing matrix or its transpose.",
+          "definitions": "The generator uses the real probability-basis column convention. The three real symmetry implementations act on the traceless shift. Unitary commutation and the transpose and square signs have the meanings stated in Section Two and the class tables.",
+          "hypotheses": "The chosen dimension is positive. Each off-diagonal rate is nonnegative and every column sums to zero. Every commuting unitary on the complexification acts by a scalar. The three implementing matrices are real, invertible and satisfy the defining class identities.",
+          "reviewer": "site-review-yM-1RdKA0MZ0Lau06oZDY3N4KFbHM1xa0KaY8p1NR_Y",
+          "scope": "This is the independently answerable double minus BDI case of the classwise question. The original paper gives the class and an inconclusive search. A construction or an all-dimensions obstruction for this class would settle the corresponding case.",
+          "source_statement": "The first paragraph of Section Six, continuing on printed page twenty-two, asks for instances or no-go theorems for the four unresolved classes. Subsection Four of Section Four and Table One identify the double minus BDI class among them."
+        },
+        "dependencies": "Section One supplies Equations Two through Four. Section Two supplies Equations Five through Fourteen and the definition of the derived symmetry. Tables One and Two identify the path through the sign choices. The Lean target imports Mathlib and defines the proposition directly.",
+        "domains": "The dimension ranges over the positive natural numbers. The generator and the three implementing matrices are real square matrices indexed by the same finite state set. Complex square matrices are used for the commuting-unitary test.",
+        "evidence": {
+          "audit_sha256": "42197d13359787b893be9e5fe2a6625729709d2920153ad2d6b2f38cda0f5ca3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c9ffb05df3bf7eace5cb7204dfef3460fc6dcb930bcc2e64d9460e8e7f8cc1a1"
+        },
+        "nonvacuity": "The existential witnesses must jointly satisfy the generator and class constraints. The commutation test admits the identity and tests every other commuting unitary as well. Invertibility rules out zero witnesses for the symmetry equations.",
+        "preparer": "site-publication-146d44502175967bbb571905a7a4630d63dd57da",
+        "reviewer": "site-review-yM-1RdKA0MZ0Lau06oZDY3N4KFbHM1xa0KaY8p1NR_Y",
+        "source_sha256": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7",
+        "target_digest": "c2a997ab2e881aeae902454da0bcf00907e8faa2d3244ac9df9c18300fa85851"
+      },
       "source": {
         "authors": [
           "Lucas Sá",
@@ -37,7 +61,7 @@
         "revision": "146d44502175967bbb571905a7a4630d63dd57da",
         "sha256": "b515fad818ecab36f86fc1637f65ef4b313003085360d799799471770822dae7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2a997ab2e881aeae902454da0bcf00907e8faa2d3244ac9df9c18300fa85851"
     }
   }
